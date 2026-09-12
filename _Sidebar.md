@@ -11,6 +11,8 @@
 - [Alerting](Alerting)
 - [Lifecycle Hooks](Lifecycle-Hooks)
 - [Annotation Translation](Annotation-Translation)
+- [Advanced Conversion](Advanced-Conversion)
+- [Validating Webhook](Validating-Webhook)
 
 **Advanced**
 - [Attaching to an Existing Gateway](Attaching-to-an-Existing-Gateway)
