@@ -84,7 +84,11 @@ is nothing to translate.
 
 ## Adding support for another annotation
 
-Each vendor gets its own file under `internal/conversion/` (`annotations_nginx.go`,
-`annotations_certmanager.go`, `annotations_appgw.go`) with a flat map from annotation
-key to `Translator`. Adding a new vendor or annotation is a self-contained change to
-that one file — a good first PR into this project.
+Each vendor is its own Go package under `internal/conversion/annotations/`
+(`nginx/`, `certmanager/`, `appgw/`), each exporting a `Prefix` and a flat
+`Translators` map from annotation key to `annotation.Translator` (the shared
+interface lives in `internal/conversion/annotation/`, a small leaf package
+both the engine and every vendor package import — this is what avoids an
+import cycle between the engine and its vendor packages). Adding a new vendor
+or annotation is a self-contained change to that one package's directory — a
+good first PR into this project.
