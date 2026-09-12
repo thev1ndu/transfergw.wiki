@@ -118,13 +118,13 @@ is nothing to translate.
 
 ## Adding support for another annotation
 
-Each vendor is its own Go package under `internal/conversion/annotations/`
+Each vendor is its own Go package under `internal/conversion/annotation/`
 (`nginx/`, `certmanager/`, `appgw/`), each exporting a `Prefix` and a flat
-`Translators` map from annotation key to `annotation.Translator` (the shared
-interface lives in `internal/conversion/annotation/`, a small leaf package
+`Translators` map from annotation key to `translator.Translator` (the shared
+interface lives in `internal/conversion/translator/`, a small leaf package
 both the engine and every vendor package import — this is what avoids an
 import cycle between the engine and its vendor packages). Implement
-`annotation.RuleEffector` too if the annotation needs a rule-level field
+`translator.RuleEffector` too if the annotation needs a rule-level field
 (`sessionPersistence`, `timeouts`) rather than a filter — see
 `CookieSessionPersistenceTranslator`/`BackendRequestTimeoutTranslator` in that
 package for reusable building blocks. Adding a new vendor or annotation is a
